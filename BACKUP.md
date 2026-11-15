@@ -1,5 +1,20 @@
 # BACKUP - NASA
 
+## 2026-11-14 (Mac de Belle, rama `belle`) — Tooltips y checklist de tareas de Belle
+
+- Se puso al día `belle` y `main` local con `origin/main` (`8a4c4e5`, prototipo v0.1) y se borró la rama local suelta `NASA` (no estaba en GitHub y no tenía commits propios). Hooks activados en la Mac con `git config core.hooksPath .githooks`.
+- `src/engine/catalog.ts`: nuevo campo `tooltip` en `Orbit`, `Instrument`, `PowerSystem`, `Downlink` y `LaunchVehicle`, con borrador en inglés para las 16 opciones (HANDOFF §6-B2). Sin números para no necesitar chip de fuente. Aún no se muestran en la UI: falta conectarlos (Edgar).
+- `docs/BELLE-TASKS.md`: checklist con pasos recomendados para las tareas de Belle de HANDOFF §8 (copy, guion de 30 s, resumen de la página del proyecto, voz en off, playtest, subtítulos).
+- `AGENTS.md`: la regla "solo `main`" se cambió a ramas + PR, como ya trabaja el equipo.
+- Ninguna rama del equipo (`fix/source-chips`, `fix/go-no-go`, `feat/resource-panel`, `feat/about-screen`, apiladas en ese orden) toca `catalog.ts`, así que no hay conflicto esperado salvo en este `BACKUP.md`.
+- **No verificado**: `pnpm install` no pudo bajar paquetes desde el entorno de Claude (timeout al registry de npm), así que `pnpm test` y `pnpm build` no se corrieron. Correrlos antes de commitear.
+- `docs/SUBMISSION-PLAN.md`: plan de entrega para el equipo, basado en las guías oficiales (Submission, Judging & Awards, FAQs, Connect), leídas con curl porque WebFetch falla por certificado. Incluye reglas duras, campos del formulario, divulgación de SI, guion de 30 s con la estructura oficial, cronograma y checklist final.
+- Los enlaces del demo y del proyecto final deben ser públicos sin login. **Belle decidió hacer público `belleavm/NASA`**. Se revisó el historial y no tiene secretos, pero los emails de los autores de los commits quedan visibles. El proyecto final se publica en el servidor GoDaddy que da Space Apps, no en Vercel.
+- Revisión de Belle: R2, R4, R6 y R9 están OK. El demo es un video de 30 s más 7 diapositivas, las dos a cargo de Belle. Las referencias incluyen solo material libre o con licencia. Herramientas de SI del equipo, con lo que exige cada una: Claude, Claude Code, Claude Design, ChatGPT, HeyGen (avatar y voz) y Gemini Flow (clips). Está en la sección 4 del plan.
+- Otros puntos de las guías: ahora se dice "Super Intelligence (SI)" en lugar de IA; la SI no puede usarse para idear la solución; nadie menor de 18 en el demo; los 4 miembros tienen que estar confirmados en el evento de Lima; se puede reenviar hasta las 23:59 y solo cuenta el último envío.
+- `docs/DESIGN-RULES.md`: tabla con las reglas oficiales de diseño y arte (formato del demo, marca de agua de SI, marca NASA, menores, copyright, criterio Presentation), para enviar a Thais.
+- Pendiente detectado: el brief de Storm Watch dice "una imagen cada pocos minutos", pero el motor usa `targetRevisitDays: 0.25` (6 h). Decidir con Edgar.
+
 ## 2026-11-14 (PC de Edgar) — Importación del prototipo "Trajectory Ladder" v0.1
 
 - Se importó el prototipo jugable (Vite + React 19 + TS, Tailwind v4, Vitest, pnpm): `src/engine` (física, catálogo, juego, fuentes, 15 tests) y `src/App.tsx` con las pantallas Brief → Órbita → Árbol → Go/No-Go → Simulación → Scorecard.
