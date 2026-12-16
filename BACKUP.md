@@ -1,5 +1,12 @@
 # BACKUP - NASA
 
+## 2026-12-14 (Mac de Belle) — Fin de la prueba gratis de Azure: se borró `statusgo-db`
+
+- Terminó la prueba gratis de Azure. La suscripción "Azure subscription 1" quedó deshabilitada (solo lectura); Belle la reactivó con pago por uso y pidió desactivar lo que cobra.
+- Lo único de pago era `statusgo-db` (PostgreSQL B1ms, unos US$13–15 al mes). Se **borró** el servidor (estaba vacío: 0 puntajes). Detenerlo no servía: Azure sigue cobrando el disco y lo vuelve a encender a los 7 días. Belle después prefería conservarlo, pero su mensaje llegó cuando ya estaba borrado.
+- Siguen las Static Web Apps `Nasa` y `dannvas`, ambas en plan Free (sin costo). `statusgo.earth` funciona; `/api/leaderboard` responde 503 ("The leaderboard is unavailable right now.") porque `DATABASE_URL` apunta al servidor borrado. El juego sigue funcionando sin leaderboard.
+- Pendiente: volver a Neon (gratis, conserva los 4 puntajes de antes). Belle guarda la cadena de conexión de Neon (proyecto `status-go-leaderboard-use1`, botón Connect, con pooling) en `~/lab_secrets/nasa/neon.env`, y se cambia el app setting `DATABASE_URL` de la Static Web App `Nasa`; no hace falta tocar el código. La función de Neon (`server/leaderboard.ts`) no sirve directo: su CORS solo acepta el host de Azure, no `statusgo.earth`.
+
 ## 2026-11-15 (Mac de Belle) — Páginas `/nasa-data/` y `/credits/` para la entrega
 
 - Para los campos "NASA Data" y "Space Agency Partner & Other Data" de la página del proyecto se crearon dos páginas estáticas: **https://statusgo.earth/nasa-data/** (`public/nasa-data/index.html`) y **https://statusgo.earth/credits/** (`public/credits/index.html`).
